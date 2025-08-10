@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 400px;
+      max-height: 600px;
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a1a;
+      color: #ffffff;
+    }
+    
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #333;
+    }
+    
+    .header h1 {
+      margin: 0;
+      font-size: 18px;
+      color: #ff6b6b;
+    }
+    
+    .scan-btn {
+      background: #4ecdc4;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    
+    .scan-btn:hover {
+      background: #45b7b8;
+    }
+    
+    .tabs {
+      display: flex;
+      margin-bottom: 16px;
+      background: #2d2d2d;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .tab {
+      flex: 1;
+      padding: 8px 12px;
+      background: transparent;
+      color: #ccc;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    .tab.active {
+      background: #ff6b6b;
+      color: white;
+    }
+    
+    .content {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    
+    .anime-item {
+      background: #2d2d2d;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      padding: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    .anime-item:hover {
+      background: #3d3d3d;
+    }
+    
+    .anime-title {
+      font-weight: bold;
+      color: #ff6b6b;
+      margin-bottom: 4px;
+    }
+    
+    .anime-info {
+      font-size: 12px;
+      color: #ccc;
+      display: flex;
+      justify-content: space-between;
+    }
+    
+    .episode-badge {
+      background: #4ecdc4;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 12px;
+      font-size: 11px;
+    }
+    
+    .new-badge {
+      background: #ff6b6b;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 12px;
+      font-size: 11px;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+    
+    .empty-state {
+      text-align: center;
+      color: #666;
+      padding: 40px 20px;
+    }
+    
+    .loading {
+      text-align: center;
+      color: #4ecdc4;
+      padding: 20px;
+    }
+    
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      background: #2d2d2d;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    
+    .stat {
+      text-align: center;
+    }
+    
+    .stat-number {
+      font-size: 20px;
+      font-weight: bold;
+      color: #4ecdc4;
+    }
+    
+    .stat-label {
+      font-size: 11px;
+      color: #ccc;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🎌 Anime Tracker</h1>
+    <button class="scan-btn" id="scanBtn">Scan History</button>
+  </div>
+  
+  <div class="stats" id="stats" style="display: none;">
+    <div class="stat">
+      <div class="stat-number" id="totalAnime">0</div>
+      <div class="stat-label">Series</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number" id="totalEpisodes">0</div>
+      <div class="stat-label">Episodes</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number" id="newCount">0</div>
+      <div class="stat-label">New</div>
+    </div>
+  </div>
+  
+  <div class="tabs">
+    <button class="tab active" data-tab="new">New Episodes</button>
+    <button class="tab" data-tab="all">All Anime</button>
+  </div>
+  
+  <div class="content" id="content">
+    <div class="loading">Loading your anime...</div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

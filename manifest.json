@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Anime Episode Tracker",
+  "version": "1.0",
+  "description": "Automatically track anime episodes and notify when new ones are available",
+  
+  "permissions": [
+    "history",
+    "storage",
+    "activeTab",
+    "alarms",
+    "notifications"
+  ],
+  
+  "host_permissions": [
+    "https://www.wcoflix.tv/*",
+    "http://www.wcoflix.tv/*"
+  ],
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.wcoflix.tv/*",
+        "http://www.wcoflix.tv/*"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Anime Tracker"
+  },
+
+  "icons": {
+    "48": "icon48.svg"
+  }
+}
